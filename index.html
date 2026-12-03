@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Sell Out Vini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14213d;--mute:#6b7488;--line:#e6e9f0;--acc:#f08c1a;--acc-soft:#fff1de;--ok:#1f9d6b;--warn:#d9822b;--bad:#d64545;--bar:#e9ecf3}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1523;--card:#182033;--ink:#eef1f8;--mute:#98a2b8;--line:#263049;--acc:#f5a03a;--acc-soft:#2b2417;--ok:#3ecf94;--warn:#f0a050;--bad:#ff7b7b;--bar:#263049}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Quicksand',system-ui,sans-serif;font-weight:500;font-size:15px}
+body{padding-bottom:84px}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:12px 16px calc(10px);display:flex;align-items:center;justify-content:space-between}
+header b{font-size:17px;letter-spacing:.2px}header small{opacity:.7;font-weight:600}
+header .pill{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+main{padding:14px 16px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1;min-width:0}
+label{display:block;font-size:12px;color:var(--mute);font-weight:700;margin:0 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);outline:none}
+input:focus,select:focus{border-color:var(--acc)}
+.seg{display:flex;background:var(--bar);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:10px;font-weight:700;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:disabled{opacity:.35}
+.btn{width:100%;border:0;background:var(--acc);color:#fff;padding:13px;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer}
+.btn.ghost{background:var(--acc-soft);color:var(--acc)}.btn:disabled{opacity:.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--bg);border-radius:12px;padding:10px 12px}.kpi small{color:var(--mute);font-weight:700;font-size:11px;display:block}.kpi b{font-size:18px}
+.kpi.big b{font-size:24px}
+.bar{height:8px;background:var(--bar);border-radius:99px;overflow:hidden;position:relative}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.55}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mute{color:var(--mute)}
+.list>div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.list>div:first-child{border-top:0}
+.list .l{min-width:0}.list .l b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.list .l small{color:var(--mute)}
+.list .r{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--acc-soft);color:var(--acc);margin-left:6px;vertical-align:1px}
+.srch{position:relative}.res{position:absolute;left:0;right:0;top:100%;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:4px;max-height:260px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.res button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:transparent;border-bottom:1px solid var(--line);cursor:pointer}.res button small{display:block;color:var(--mute)}
+.chosen{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--acc-soft);border-radius:12px;padding:10px 12px}.chosen b{display:block}.chosen small{color:var(--mute)}
+.x{border:0;background:transparent;color:var(--mute);font-size:20px;cursor:pointer;padding:0 6px}
+.del{border:0;background:transparent;color:var(--bad);font-size:12px;font-weight:700;cursor:pointer;padding:2px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;border:0;background:transparent;color:var(--mute);font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;cursor:pointer}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;font-size:13px;z-index:20;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+#lock{position:fixed;inset:0;background:var(--ink);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;padding:24px}
+#lock h2{margin:0;font-size:22px}#lock p{margin:0;opacity:.7}
+#lock input{width:190px;text-align:center;font-size:28px;letter-spacing:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;padding:12px 0 12px 14px}
+.note{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.5}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px}.sec-h h2{margin:0;font-size:18px}
+.empty{text-align:center;color:var(--mute);padding:22px 8px}
+.mini{font-size:12px}
+a.link{color:var(--acc);font-weight:700}
+.log{font-size:12.5px;line-height:1.6;white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:10px 12px}
+</style>
+</head>
+<body>
+<div id="lock"><h2>Sell Out Vini</h2><p>Masukkan PIN</p><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p id="pinErr" style="color:#ffb4b4;min-height:20px"></p></div>
+<header><div><b>Sell Out</b> <small id="who"></small></div><span class="pill" id="monthPill"></span></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="config.js"></script>
+<script>
+const CFG=window.APP_CONFIG||{};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayStr=()=>dstr(new Date());
+const nf=(n,d=0)=>Number(n||0).toLocaleString('id-ID',{maximumFractionDigits:d});
+const rp=n=>'Rp '+nf(n);
+const short=n=>{n=Number(n||0);const a=Math.abs(n);if(a>=1e9)return nf(n/1e9,2)+' M';if(a>=1e6)return nf(n/1e6,1)+' jt';if(a>=1e3)return nf(n/1e3,0)+' rb';return nf(n)};
+const pct=(a,b)=>b>0?Math.round(a/b*100):null;
+const cls=p=>p==null?'mute':p>=100?'ok':p>=70?'warn':'bad';
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const MONTHS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const mlabel=m=>{const[y,mm]=m.split('-');return MONTHS[+mm-1]+' '+y};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2000)}
+
+let sb=null;
+const S={tab:'input',month:(store('v_month')||todayStr().slice(0,7)),stores:[],skus:[],skuMap:{},aliasMap:{},sell:[],tgS:[],tgPK:[],itg:[],hist:[],
+ storeId:store('v_store')||'',date:todayStr(),unit:'DUS',sku:null,q:'',view:{omset:'toko',cap:'PRINCIPAL',itg:'2M',omsetStore:''},loaded:false};
+
+/* ---------- data ---------- */
+async function fetchAll(table,f){let out=[],from=0;for(;;){let q=sb.from(table).select('*');if(f)q=f(q);const{data,error}=await q.range(from,from+999);if(error)throw error;out=out.concat(data||[]);if(!data||data.length<1000)break;from+=1000}return out}
+function monthRange(m){const[y,mm]=m.split('-').map(Number);const last=new Date(y,mm,0).getDate();return[m+'-01',m+'-'+pad(last)]}
+async function loadAll(){
+  const[a,b]=monthRange(S.month);
+  const[stores,skus,tgS,tgPK,itg,hist]=await Promise.all([fetchAll('stores'),fetchAll('skus'),fetchAll('targets_store'),fetchAll('targets_pk'),fetchAll('itg'),fetchAll('history')]);
+  S.stores=stores.sort((x,y)=>(dayNum(x.visit_day)-dayNum(y.visit_day))||(x.seq||0)-(y.seq||0)||x.name.localeCompare(y.name));
+  S.skus=skus;S.skuMap={};S.aliasMap={};
+  skus.forEach(s=>{S.skuMap[s.code]=s;(s.aliases||[]).forEach(t=>{S.aliasMap[t.toUpperCase()]=s.code});S.aliasMap[s.code.toUpperCase()]=s.code});
+  S.tgS=tgS;S.tgPK=tgPK;S.itg=itg;S.hist=hist;
+  S.sell=await fetchAll('sellout',q=>q.gte('trx_date',a).lte('trx_date',b).order('trx_date',{ascending:true}));
+  if(!S.storeId||!S.stores.find(x=>x.id===S.storeId))S.storeId=(S.stores.find(isToday)||S.stores[0]||{}).id||'';
+  S.loaded=true;
+}
+async function reloadSell(){const[a,b]=monthRange(S.month);S.sell=await fetchAll('sellout',q=>q.gte('trx_date',a).lte('trx_date',b).order('trx_date',{ascending:true}))}
+const dayNum=v=>{const m=String(v||'').match(/\[(\d)\]/);return m?+m[1]:9};
+const isToday=s=>dayNum(s.visit_day)===new Date().getDay();
+const price=code=>Number((S.skuMap[code]||{}).price_dus||0);
+const omset=t=>Number(t.qty_dus||0)*price(t.sku_code);
+const stName=id=>(S.stores.find(s=>s.id===id)||{}).name||id;
+function toDus(sku,unit,qty){qty=Number(qty);if(unit==='DUS')return qty;const pd=Number(sku.pcs_per_dus||0),pk=Number(sku.pcs_per_pack||0);if(unit==='PCS')return pd?qty/pd:null;if(unit==='PACK')return pd&&pk?qty*pk/pd:null;return null}
+
+/* ---------- aggregations ---------- */
+const sumBy=(rows,keyf,valf)=>{const m={};rows.forEach(r=>{const k=keyf(r);m[k]=(m[k]||0)+valf(r)});return m};
+function histOmset(storeId){let lm=0,l3=0;S.hist.forEach(h=>{if(storeId&&h.store_id!==storeId)return;const p=price(h.sku_code);lm+=Number(h.qty_last_month||0)*p;l3+=Number(h.qty_l3m||0)*p});return{lm,l3avg:l3/3}}
+function workDays(m,upTo){const[y,mm]=m.split('-').map(Number);const last=new Date(y,mm,0).getDate();let tot=0,el=0;for(let d=1;d<=last;d++){const w=new Date(y,mm-1,d).getDay();if(w===0)continue;tot++;if(d<=upTo)el++}return{tot,el}}
+
+/* ---------- UI shell ---------- */
+const ICON={input:'<path d="M12 5v14M5 12h14"/>',omset:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',mon:'<circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/>',itg:'<path d="M5 12l4 4 10-10"/>',cap:'<path d="M4 6h16M4 12h10M4 18h6"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'};
+const TABS=[['input','Input'],['omset','Omset'],['mon','Monitor'],['itg','ITG'],['cap','Capaian'],['up','Upload']];
+function renderNav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}</button>`).join('');$('#monthPill').textContent=mlabel(S.month)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;render();window.scrollTo(0,0)}});
+function monthPicker(){return`<input type="month" id="mpick" value="${S.month}" style="width:auto;padding:7px 10px">`}
+document.addEventListener('change',async e=>{if(e.target.id==='mpick'&&e.target.value){S.month=e.target.value;store('v_month',S.month);await reloadSell();render()}});
+
+function render(){renderNav();if(!S.loaded){$('#main').innerHTML='<div class="empty">Memuat data…</div>';return}
+ ({input:vInput,omset:vOmset,mon:vMon,itg:vItg,cap:vCap,up:vUp})[S.tab]()}
+
+/* ---------- INPUT ---------- */
+function vInput(){
+  const st=S.stores.find(s=>s.id===S.storeId);
+  const dayRows=S.sell.filter(t=>t.trx_date===S.date);
+  const stDay=dayRows.filter(t=>t.store_id===S.storeId);
+  const stMonth=S.sell.filter(t=>t.store_id===S.storeId);
+  const sk=S.sku;const can=sk?{DUS:true,PACK:!!(sk.pcs_per_pack&&sk.pcs_per_dus),PCS:!!sk.pcs_per_dus}:{DUS:true,PACK:true,PCS:true};
+  if(!can[S.unit])S.unit='DUS';
+  const byStore=sumBy(dayRows,t=>t.store_id,omset);
+  $('#main').innerHTML=`
+  <div class="card"><h3>Input sell out</h3>
+   <div class="row" style="margin-bottom:10px"><div><label>Tanggal</label><input type="date" id="fDate" value="${S.date}"></div>
+   <div><label>Toko</label><select id="fStore">${S.stores.map(s=>`<option value="${esc(s.id)}" ${s.id===S.storeId?'selected':''}>${esc(s.name)}${isToday(s)?' •':''}</option>`).join('')}</select></div></div>
+   <div style="margin-bottom:10px"><label>SKU</label>
+    ${sk?`<div class="chosen"><div><b>${esc(sk.code)}</b><small>${esc(sk.name||'')} · ${sk.price_dus?rp(sk.price_dus)+'/dus':'harga belum ada'}</small></div><button class="x" id="skuClear">×</button></div>`
+    :`<div class="srch"><input id="skuQ" placeholder="Cari kode / nama SKU" autocomplete="off" value="${esc(S.q)}"><div id="skuRes" class="res" hidden></div></div>`}</div>
+   <div class="row" style="margin-bottom:12px;align-items:flex-end"><div style="flex:1.3"><label>Satuan</label><div class="seg" id="fUnit">${['DUS','PACK','PCS'].map(u=>`<button data-u="${u}" class="${S.unit===u?'on':''}" ${can[u]?'':'disabled'}>${u==='PACK'?'PACK':u}</button>`).join('')}</div></div>
+   <div><label>Qty</label><input id="fQty" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
+   <button class="btn" id="btnAdd">Tambah</button>
+   ${sk&&S.unit!=='DUS'&&!can[S.unit]?'':''}
+   <div class="note" id="conv"></div></div>
+  <div class="card"><h3>Akumulasi · ${esc(st?st.name:'-')}</h3>
+   <div class="grid2"><div class="kpi"><small>Tanggal ${S.date.slice(8)}/${S.date.slice(5,7)}</small><b>${rp(stDay.reduce((a,t)=>a+omset(t),0))}</b></div>
+   <div class="kpi"><small>Bulan ${mlabel(S.month)}</small><b>${rp(stMonth.reduce((a,t)=>a+omset(t),0))}</b></div></div>
+   <div class="list" style="margin-top:8px">${stDay.length?stDay.slice().reverse().map(t=>`<div><div class="l"><b>${esc(t.sku_code)}</b><small>${esc((S.skuMap[t.sku_code]||{}).name||'')} · ${nf(t.qty,2)} ${esc(t.unit)}${t.unit!=='DUS'?' ('+nf(t.qty_dus,2)+' dus)':''}</small></div><div class="r">${price(t.sku_code)?rp(omset(t)):'<span class="mute mini">tanpa harga</span>'}<br><button class="del" data-del="${t.id}">hapus</button></div></div>`).join(''):'<div class="empty">Belum ada input untuk toko & tanggal ini</div>'}</div></div>
+  <div class="card"><h3>Semua toko · ${S.date.slice(8)}/${S.date.slice(5,7)}</h3><div class="list">${S.stores.map(s=>{const n=dayRows.filter(t=>t.store_id===s.id).length;return`<div><div class="l"><b>${esc(s.name)}${isToday(s)?'<span class="tag">jadwal</span>':''}</b><small>${n} transaksi</small></div><div class="r"><b>${rp(byStore[s.id]||0)}</b></div></div>`}).join('')}
+   <div><div class="l"><b>Total hari ini</b></div><div class="r"><b>${rp(Object.values(byStore).reduce((a,b)=>a+b,0))}</b></div></div></div></div>`;
+  bindInput();updConv();
+}
+function updConv(){const sk=S.sku,q=parseFloat(($('#fQty')||{}).value);const e=$('#conv');if(!e)return;if(!sk||!(q>0)){e.textContent=sk&&!sk.price_dus?'Harga SKU ini belum ada, omsetnya belum terhitung (qty tetap tersimpan).':'';return}const d=toDus(sk,S.unit,q);e.textContent=d==null?'Konversi satuan belum ada untuk SKU ini.':`= ${nf(d,3)} dus${sk.price_dus?' · '+rp(d*sk.price_dus):' · harga belum ada'}`}
+function bindInput(){
+  $('#fDate').onchange=async e=>{S.date=e.target.value||todayStr();if(S.date.slice(0,7)!==S.month){S.month=S.date.slice(0,7);store('v_month',S.month);await reloadSell()}vInput()};
+  $('#fStore').onchange=e=>{S.storeId=e.target.value;store('v_store',S.storeId);vInput()};
+  $('#fUnit').onclick=e=>{const b=e.target.closest('button[data-u]');if(b&&!b.disabled){S.unit=b.dataset.u;const q=$('#fQty').value;vInput();$('#fQty').value=q;updConv()}};
+  $('#fQty').oninput=updConv;
+  const sq=$('#skuQ');
+  if(sq){sq.oninput=()=>{S.q=sq.value;const q=sq.value.trim().toLowerCase();const r=$('#skuRes');if(!q){r.hidden=true;return}
+    const m=S.skus.filter(s=>(s.code+' '+(s.name||'')+' '+(s.aliases||[]).join(' ')+' '+(s.brand||'')).toLowerCase().includes(q)).sort((a,b)=>(a.team==='ARJUNA'?0:1)-(b.team==='ARJUNA'?0:1)).slice(0,12);
+    r.hidden=false;r.innerHTML=m.length?m.map(s=>`<button data-sku="${esc(s.code)}"><b>${esc(s.code)}</b> ${s.team==='BIMA'?'<span class="tag">Bima</span>':''}<small>${esc(s.name||'')}</small></button>`).join(''):'<div class="empty">SKU tidak ditemukan</div>'};
+    sq.onfocus=()=>sq.oninput();
+    $('#skuRes').onclick=e=>{const b=e.target.closest('button[data-sku]');if(b){S.sku=S.skuMap[b.dataset.sku];S.q='';vInput();setTimeout(()=>$('#fQty').focus(),30)}}}
+  const c=$('#skuClear');if(c)c.onclick=()=>{S.sku=null;vInput();setTimeout(()=>($('#skuQ')||{}).focus&&$('#skuQ').focus(),30)};
+  $('#btnAdd').onclick=addTrx;
+  $('#main').onclick=async e=>{const d=e.target.closest('[data-del]');if(d&&confirm('Hapus transaksi ini?')){const{error}=await sb.from('sellout').delete().eq('id',d.dataset.del);if(error)return toast('Gagal hapus');await reloadSell();vInput();toast('Terhapus')}}
+}
+async function addTrx(){
+  const qty=parseFloat($('#fQty').value);
+  if(!S.storeId)return toast('Pilih toko dulu');if(!S.sku)return toast('Pilih SKU dulu');if(!(qty>0))return toast('Isi qty');
+  const d=toDus(S.sku,S.unit,qty);if(d==null)return toast('Konversi satuan belum ada, pakai DUS');
+  const b=$('#btnAdd');b.disabled=true;
+  const{error}=await sb.from('sellout').insert({trx_date:S.date,store_id:S.storeId,sku_code:S.sku.code,unit:S.unit,qty,qty_dus:d});
+  b.disabled=false;if(error){console.error(error);return toast('Gagal simpan: '+error.message)}
+  S.sku=null;S.q='';await reloadSell();vInput();toast('Tersimpan ✓');setTimeout(()=>$('#skuQ')&&$('#skuQ').focus(),30)
+}
+
+/* ---------- OMSET ---------- */
+function vOmset(){
+  const rows=S.sell;const tot=rows.reduce((a,t)=>a+omset(t),0);const dus=rows.reduce((a,t)=>a+Number(t.qty_dus||0),0);
+  const noPrice=rows.filter(t=>!price(t.sku_code)).length;
+  const v=S.view.omset;
+  let body='';
+  if(v==='toko'){const o=sumBy(rows,t=>t.store_id,omset),q=sumBy(rows,t=>t.store_id,t=>Number(t.qty_dus||0)),n=sumBy(rows,t=>t.store_id,()=>1);
+    body=`<div class="list">${S.stores.map(s=>`<div><div class="l"><b>${esc(s.name)}</b><small>${nf(q[s.id]||0,1)} dus · ${n[s.id]||0} trx</small></div><div class="r"><b>${rp(o[s.id]||0)}</b></div></div>`).join('')}</div>`}
+  else{const f=S.view.omsetStore;const rr=f?rows.filter(t=>t.store_id===f):rows;const o=sumBy(rr,t=>t.trx_date,omset),q=sumBy(rr,t=>t.trx_date,t=>Number(t.qty_dus||0)),ts=sumBy(rr,t=>t.trx_date+'|'+t.store_id,()=>1);
+    const days=Object.keys(o).sort().reverse();
+    body=`<div style="margin-bottom:8px"><select id="oStore"><option value="">Semua toko</option>${S.stores.map(s=>`<option value="${esc(s.id)}" ${s.id===f?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="list">${days.length?days.map(d=>{const dt=new Date(d+'T12:00:00');const nt=Object.keys(ts).filter(k=>k.startsWith(d+'|')).length;return`<div><div class="l"><b>${DAYS[dt.getDay()]}, ${d.slice(8)} ${MONTHS[+d.slice(5,7)-1]}</b><small>${nf(q[d],1)} dus · ${nt} toko</small></div><div class="r"><b>${rp(o[d])}</b></div></div>`}).join(''):'<div class="empty">Belum ada data</div>'}</div>`}
+  $('#main').innerHTML=`<div class="sec-h"><h2>Omset</h2>${monthPicker()}</div>
+  <div class="card"><div class="grid2"><div class="kpi big"><small>OMSET ${mlabel(S.month).toUpperCase()}</small><b>${short(tot)}</b></div><div class="kpi big"><small>QTY (DUS)</small><b>${nf(dus,1)}</b></div></div>
+  ${noPrice?`<div class="note">${noPrice} transaksi memakai SKU tanpa harga (belum masuk omset). Isi kolom price_dus di tabel skus.</div>`:''}</div>
+  <div class="card"><div class="seg" style="margin-bottom:10px"><button data-ov="toko" class="${v==='toko'?'on':''}">Per toko</button><button data-ov="hari" class="${v==='hari'?'on':''}">Per hari</button></div>${body}</div>`;
+  $('#main').onclick=e=>{const b=e.target.closest('[data-ov]');if(b){S.view.omset=b.dataset.ov;vOmset()}};
+  const os=$('#oStore');if(os)os.onchange=e=>{S.view.omsetStore=e.target.value;vOmset()};
+}
+
+/* ---------- MONITOR ---------- */
+function vMon(){
+  const rows=S.sell;const tot=rows.reduce((a,t)=>a+omset(t),0);
+  const tg=S.tgS.filter(t=>t.period===S.month);const target=tg.reduce((a,t)=>a+Number(t.target||0),0);
+  const now=new Date();const cur=todayStr().slice(0,7)===S.month;const up=cur?now.getDate():31;const wd=workDays(S.month,up);
+  const exp=cur?Math.round(wd.el/wd.tot*100):100;const p=pct(tot,target);
+  const left=Math.max(target-tot,0);const remainDays=cur?Math.max(wd.tot-wd.el+1,1):0;
+  const o=sumBy(rows,t=>t.store_id,omset);const tgm={};tg.forEach(t=>tgm[t.store_id]=Number(t.target||0));
+  const hs=S.stores.map(s=>({s,o:o[s.id]||0,t:tgm[s.id]||0,h:histOmset(s.id)}));
+  $('#main').innerHTML=`<div class="sec-h"><h2>Monitoring</h2>${monthPicker()}</div>
+  <div class="card"><div class="grid2"><div class="kpi big"><small>OMSET</small><b>${short(tot)}</b></div><div class="kpi big"><small>TARGET</small><b>${target?short(target):'–'}</b></div></div>
+   <div style="margin:14px 0 6px;display:flex;justify-content:space-between"><b class="${cls(p)}" style="font-size:22px">${p==null?'–':p+'%'}</b><span class="mute mini">${cur?`ritme hari kerja ${exp}%`:''}</span></div>
+   <div class="bar"><i style="width:${Math.min(p||0,100)}%"></i>${cur&&target?`<u style="left:${exp}%"></u>`:''}</div>
+   ${target?`<div class="grid2" style="margin-top:12px"><div class="kpi"><small>SISA TARGET</small><b>${short(left)}</b></div><div class="kpi"><small>${cur?'BUTUH / HARI KERJA':'GAP'}</small><b>${cur?short(left/remainDays):short(left)}</b></div></div>`:'<div class="note">Target toko bulan ini belum diisi. Upload lewat template (sheet TARGET_TOKO).</div>'}</div>
+  <div class="card"><h3>Per toko</h3><div class="list">${hs.map(x=>{const pp=pct(x.o,x.t);return`<div style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.s.name)}</b><span><b>${short(x.o)}</b> <span class="mute mini">/ ${x.t?short(x.t):'–'}</span> <b class="${cls(pp)} mini">${pp==null?'':pp+'%'}</b></span></div>
+   <div class="bar" style="margin:7px 0 5px"><i style="width:${Math.min(pp||0,100)}%"></i></div><div class="mute mini">Bln lalu ${short(x.h.lm)} · L3M/bln ${short(x.h.l3avg)}</div></div>`}).join('')}</div></div>`;
+  $('#main').onclick=null;
+}
+
+/* ---------- ITG ---------- */
+function vItg(){
+  const v=S.view.itg;const rows=S.itg.map(i=>{const st=S.stores.find(s=>s.id===i.store_id);
+    const t=v==='NOV'?i.target_nov:v==='DES'?i.target_des:i.target_2m;const a=v==='NOV'?i.actual_nov:v==='DES'?i.actual_des:(Number(i.actual_nov||0)+Number(i.actual_des||0));
+    const rw=v==='2M'?i.reward_2m:i.reward_1m;return{n:st?st.name:i.store_id,c:i.class,t:Number(t||0),a:Number(a||0),rw:Number(rw||0)}}).sort((a,b)=>b.t-a.t);
+  const T=rows.reduce((a,r)=>a+r.t,0),A=rows.reduce((a,r)=>a+r.a,0),R=rows.reduce((a,r)=>a+r.rw,0);const p=pct(A,T);
+  $('#main').innerHTML=`<div class="sec-h"><h2>ITG Arjuna</h2></div>
+  <div class="seg" style="margin-bottom:12px">${[['NOV','Nov'],['DES','Des'],['2M','2 Bulan']].map(([k,l])=>`<button data-itg="${k}" class="${v===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="card"><div class="grid2"><div class="kpi big"><small>ACTUAL</small><b>${short(A)}</b></div><div class="kpi big"><small>TARGET</small><b>${short(T)}</b></div></div>
+   <div style="margin:14px 0 6px;display:flex;justify-content:space-between"><b class="${cls(p)}" style="font-size:22px">${p==null?'–':p+'%'}</b><span class="mute mini">Reward ${R?rp(R):'belum diisi'}</span></div><div class="bar"><i style="width:${Math.min(p||0,100)}%"></i></div></div>
+  <div class="card"><h3>Per toko</h3><div class="list">${rows.length?rows.map(r=>{const pp=pct(r.a,r.t);return`<div style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.n)}<span class="tag">${esc(r.c||'')}</span></b><span><b>${short(r.a)}</b> <span class="mute mini">/ ${short(r.t)}</span> <b class="${cls(pp)} mini">${pp==null?'':pp+'%'}</b></span></div><div class="bar" style="margin:7px 0 5px"><i style="width:${Math.min(pp||0,100)}%"></i></div><div class="mute mini">Sisa ${short(Math.max(r.t-r.a,0))}${r.rw?' · Reward '+rp(r.rw):''}</div></div>`}).join(''):'<div class="empty">Data ITG belum diupload</div>'}</div></div>`;
+  $('#main').onclick=e=>{const b=e.target.closest('[data-itg]');if(b){S.view.itg=b.dataset.itg;vItg()}};
+}
+
+/* ---------- CAPAIAN ---------- */
+function vCap(){
+  const type=S.view.cap;const key=s=>type==='PRINCIPAL'?(s&&s.principal)||'Lainnya':(s&&s.category)||'Lainnya';
+  const act=sumBy(S.sell,t=>key(S.skuMap[t.sku_code]),omset);
+  const lm={},l3={};S.hist.forEach(h=>{const k=key(S.skuMap[h.sku_code]);const p=price(h.sku_code);lm[k]=(lm[k]||0)+Number(h.qty_last_month||0)*p;l3[k]=(l3[k]||0)+Number(h.qty_l3m||0)*p/3});
+  const tg={};S.tgPK.filter(t=>t.period===S.month&&t.type===type).forEach(t=>tg[t.name]=Number(t.target||0));
+  const names=[...new Set([...Object.keys(tg),...Object.keys(act)])];
+  const rows=names.map(n=>({n,t:tg[n]||0,a:act[n]||0,lm:lm[n]||0,l3:l3[n]||0})).sort((a,b)=>(b.t>0)-(a.t>0)||b.a-a.a);
+  $('#main').innerHTML=`<div class="sec-h"><h2>Pencapaian</h2>${monthPicker()}</div>
+  <div class="seg" style="margin-bottom:12px"><button data-cap="PRINCIPAL" class="${type==='PRINCIPAL'?'on':''}">Principal</button><button data-cap="KATEGORI" class="${type==='KATEGORI'?'on':''}">Kategori</button></div>
+  <div class="card"><div class="list">${rows.length?rows.map(r=>{const pp=pct(r.a,r.t);return`<div style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.n)}</b><span><b>${short(r.a)}</b> <span class="mute mini">/ ${r.t?short(r.t):'tanpa target'}</span> <b class="${cls(pp)} mini">${pp==null?'':pp+'%'}</b></span></div>${r.t?`<div class="bar" style="margin:7px 0 5px"><i style="width:${Math.min(pp||0,100)}%"></i></div>`:''}<div class="mute mini">Bln lalu ${short(r.lm)} · L3M/bln ${short(r.l3)}</div></div>`}).join(''):'<div class="empty">Belum ada data</div>'}</div></div>
+  <div class="note">Kategori hanya terisi untuk SKU yang punya kategori di tabel skus; sisanya masuk "Lainnya". Omset dihitung dari qty × harga SKU.</div>`;
+  $('#main').onclick=e=>{const b=e.target.closest('[data-cap]');if(b){S.view.cap=b.dataset.cap;vCap()}};
+}
+
+/* ---------- UPLOAD ---------- */
+let UP=null;
+function vUp(){
+  $('#main').innerHTML=`<div class="sec-h"><h2>Upload Excel</h2></div>
+  <div class="card"><h3>1 · Template</h3><a class="link" href="Template_Upload_Web_Vini.xlsx" download>Unduh template Excel</a><div class="note">Isi sheet JKS, TARGET_TOKO, TARGET_PRINCIPAL_KATEGORI, ITG, HISTORY, SELLOUT (boleh sebagian saja). Sheet yang kosong atau tidak ada akan dilewati.</div></div>
+  <div class="card"><h3>2 · Pilih file</h3><input type="file" id="upFile" accept=".xlsx,.xls"><div id="upPrev" style="margin-top:10px"></div></div>
+  <div class="card"><button class="btn" id="upGo" disabled>Upload ke Supabase</button><div id="upLog" class="log" style="margin-top:10px" hidden></div></div>`;
+  $('#upFile').onchange=readFile;$('#upGo').onclick=doUpload;$('#main').onclick=null;
+}
+const norm=s=>String(s==null?'':s).toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
+const num=v=>{if(v==null||v==='')return null;if(typeof v==='number')return v;const n=parseFloat(String(v).replace(/[^\d.,-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isNaN(n)?null:n};
+const dateOf=v=>{if(v instanceof Date){const d=new Date(v.getTime()+12*3600e3);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}const s=String(v||'').trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);return m?`${m[3]}-${pad(m[2])}-${pad(m[1])}`:null};
+function sheetRows(wb,name){const ws=wb.Sheets[name];if(!ws)return[];return XLSX.utils.sheet_to_json(ws,{defval:null,raw:true}).map(r=>{const o={};for(const k in r)o[norm(k)]=r[k];return o}).filter(o=>!JSON.stringify(o).includes('contoh')&&Object.values(o).some(v=>v!=null&&v!==''))}
+const str=v=>v==null?null:String(v).trim();
+function resolveSku(c){c=str(c);if(!c)return null;return S.aliasMap[c.toUpperCase()]||S.aliasMap[c.split('/')[0].toUpperCase()]||null}
+async function readFile(e){
+  const f=e.target.files[0];if(!f)return;
+  const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});const warn=[];
+  const P={stores:[],tgS:[],tgPK:[],itg:[],hist:[],sell:[]};
+  sheetRows(wb,'JKS').forEach(r=>{const id=str(r.idpelanggan);if(!id)return;P.stores.push({id,name:str(r.namatoko)||id,visit_day:str(r.harikunjungan),seq:num(r.nourut),class:str(r.class),freq:str(r.frekuensi)||'MINGGUAN'})});
+  sheetRows(wb,'TARGET_TOKO').forEach(r=>{const id=str(r.idpelanggan),p=str(r.periode);if(id&&p&&num(r.targetomset)>0)P.tgS.push({period:p.slice(0,7),store_id:id,target:num(r.targetomset)})});
+  sheetRows(wb,'TARGET_PRINCIPAL_KATEGORI').forEach(r=>{const t=(str(r.tipe)||'').toUpperCase(),n=str(r.namaprincipalkategori),p=str(r.periode);if(p&&n&&num(r.targetomset)>0&&(t==='PRINCIPAL'||t==='KATEGORI'))P.tgPK.push({period:p.slice(0,7),type:t,name:n,target:num(r.targetomset)||0})});
+  sheetRows(wb,'ITG').forEach(r=>{const id=str(r.idpelanggan);if(id)P.itg.push({store_id:id,class:str(r.class),target_2m:num(r.target2bulan),target_nov:num(r.targetnov),target_des:num(r.targetdes),reward_2m:num(r.reward2bulan),reward_1m:num(r.rewardsebulan),actual_nov:num(r.actualnov),actual_des:num(r.actualdes)})});
+  sheetRows(wb,'HISTORY').forEach(r=>{const id=str(r.idpelanggan),c=str(r.kodesku);if(id&&c)P.hist.push({store_id:id,sku_code:resolveSku(c)||c,qty_last_month:num(r.qtybulanlalu)||0,qty_l3m:num(r.qtyl3mtotal)||0})});
+  const known=new Set([...S.stores.map(s=>s.id),...P.stores.map(s=>s.id)]);let badSku=new Set(),badStore=new Set();
+  sheetRows(wb,'SELLOUT').forEach(r=>{const id=str(r.idpelanggan),d=dateOf(r.tanggal),code=resolveSku(r.kodesku),q=num(r.qty);let u=(str(r.satuan)||'DUS').toUpperCase();if(u==='RENCENG')u='PACK';
+    if(!id||!d||!(q>0))return;if(!known.has(id)){badStore.add(id);return}if(!code){badSku.add(str(r.kodesku));return}
+    const dus=toDus(S.skuMap[code],u,q);if(dus==null){badSku.add(code+' ('+u+')');return}P.sell.push({trx_date:d,store_id:id,sku_code:code,unit:u,qty:q,qty_dus:dus})});
+  if(badStore.size)warn.push('Toko tidak dikenal (dilewati): '+[...badStore].join(', '));if(badSku.size)warn.push('SKU/satuan tidak dikenal (dilewati): '+[...badSku].slice(0,15).join(', '));
+  UP={P,warn};
+  const L=[['JKS (toko)',P.stores.length],['Target toko',P.tgS.length],['Target principal/kategori',P.tgPK.length],['ITG',P.itg.length],['History',P.hist.length],['Sell out',P.sell.length]];
+  $('#upPrev').innerHTML=`<div class="list">${L.map(([n,c])=>`<div><div class="l"><b>${n}</b></div><div class="r"><b class="${c?'':'mute'}">${c} baris</b></div></div>`).join('')}</div>${warn.map(w=>`<div class="note bad">${esc(w)}</div>`).join('')}`;
+  $('#upGo').disabled=!L.some(x=>x[1]);
+}
+async function chunked(table,rows,onConflict){for(let i=0;i<rows.length;i+=500){const part=rows.slice(i,i+500);const q=onConflict?sb.from(table).upsert(part,{onConflict}):sb.from(table).insert(part);const{error}=await q;if(error)throw new Error(table+': '+error.message)}}
+async function doUpload(){
+  if(!UP)return;const{P}=UP;const log=$('#upLog');log.hidden=false;log.textContent='';const out=t=>{log.textContent+=t+'\n'};$('#upGo').disabled=true;
+  try{
+    if(P.stores.length){await chunked('stores',P.stores,'id');out('✓ JKS '+P.stores.length)}
+    if(P.tgS.length){await chunked('targets_store',P.tgS,'period,store_id');out('✓ Target toko '+P.tgS.length)}
+    if(P.tgPK.length){await chunked('targets_pk',P.tgPK,'period,type,name');out('✓ Target principal/kategori '+P.tgPK.length)}
+    if(P.itg.length){await chunked('itg',P.itg,'store_id');out('✓ ITG '+P.itg.length)}
+    if(P.hist.length){await chunked('history',P.hist,'store_id,sku_code');out('✓ History '+P.hist.length)}
+    if(P.sell.length){await chunked('sellout',P.sell);out('✓ Sell out '+P.sell.length+' (ditambahkan)')}
+    out('Selesai.');await loadAll();toast('Upload selesai ✓')
+  }catch(e){console.error(e);out('✗ '+e.message)}
+  $('#upGo').disabled=false;
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+  $('#who').textContent=CFG.SALESMAN||'';
+  try{sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY)}catch(e){$('#main').innerHTML='<div class="card bad">Supabase belum terhubung. Cek config.js</div>';return}
+  render();
+  try{await loadAll()}catch(e){console.error(e);$('#main').innerHTML=`<div class="card"><b class="bad">Gagal memuat data</b><div class="note">${esc(e.message||e)}<br>Cek config.js (URL & anon key) dan pastikan schema.sql sudah dijalankan.</div></div>`;return}
+  render();
+}
+function unlock(){$('#lock').style.display='none';boot()}
+const pinEl=$('#pin');
+pinEl.addEventListener('input',()=>{if(pinEl.value.length>=String(CFG.PIN||'2345').length){if(pinEl.value===String(CFG.PIN||'2345')){store('v_auth','1');unlock()}else{$('#pinErr').textContent='PIN salah';pinEl.value=''}}else $('#pinErr').textContent=''});
+if(store('v_auth')==='1')unlock();else setTimeout(()=>pinEl.focus(),50);
+</script>
+</body>
+</html>
